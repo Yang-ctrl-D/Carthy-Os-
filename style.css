@@ -3,6 +3,20 @@
 body { background-color: #0f172a; color: #fff; overflow: hidden; height: 100vh; width: 100vw; }
 .hidden { display: none !important; }
 
+/* --- 手机竖屏提示样式 --- */
+#rotate-message {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); color: white; z-index: 10000;
+    flex-direction: column; justify-content: center; align-items: center; text-align: center;
+}
+.rotate-icon { font-size: 4rem; margin-bottom: 20px; animation: rotatePhone 2s infinite ease-in-out; }
+@keyframes rotatePhone { 0% { transform: rotate(0deg); } 50% { transform: rotate(90deg); } 100% { transform: rotate(0deg); } }
+
+/* 媒体查询：当屏幕处于竖屏时，显示提示层 */
+@media screen and (orientation: portrait) {
+    #rotate-message { display: flex; }
+}
+
 /* --- 1. 开机动画样式 --- */
 #boot-screen {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -10,7 +24,7 @@ body { background-color: #0f172a; color: #fff; overflow: hidden; height: 100vh; 
     justify-content: center; align-items: center; z-index: 9999;
     transition: opacity 1s ease-out;
 }
-.boot-logo { font-size: 4rem; font-weight: bold; color: #38bdf8; letter-spacing: 5px; margin-bottom: 40px; text-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
+.boot-logo { font-size: 3rem; font-weight: bold; color: #38bdf8; letter-spacing: 5px; margin-bottom: 40px; text-shadow: 0 0 20px rgba(56, 189, 248, 0.5); text-align: center;}
 .boot-loader { width: 300px; height: 6px; background: #222; border-radius: 3px; overflow: hidden; }
 .boot-progress { width: 0%; height: 100%; background: #38bdf8; transition: width 0.2s; }
 .boot-status { margin-top: 20px; font-size: 1rem; color: #888; }
@@ -38,7 +52,7 @@ body { background-color: #0f172a; color: #fff; overflow: hidden; height: 100vh; 
 /* --- 3. 游戏窗口样式 --- */
 .window {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 450px; background: rgba(30, 41, 59, 0.95); backdrop-filter: blur(20px);
+    width: 450px; max-width: 95vw; background: rgba(30, 41, 59, 0.95); backdrop-filter: blur(20px);
     border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
     box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); overflow: hidden; z-index: 1000;
 }
@@ -49,8 +63,8 @@ body { background-color: #0f172a; color: #fff; overflow: hidden; height: 100vh; 
 .close-btn { cursor: pointer; font-weight: bold; padding: 0 5px; }
 .close-btn:hover { color: #f87171; }
 .window-body { padding: 15px; display: flex; flex-direction: column; align-items: center; }
-canvas { background: #000; border-radius: 5px; }
-.game-controls { margin-top: 10px; font-size: 0.9rem; color: #ccc; }
+canvas { background: #000; border-radius: 5px; max-width: 100%; }
+.game-controls { margin-top: 10px; font-size: 0.9rem; color: #ccc; text-align: center;}
 
 /* 2048 专属样式 */
 #grid-2048 { width: 300px; height: 300px; background: #bbada0; padding: 10px; border-radius: 5px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
