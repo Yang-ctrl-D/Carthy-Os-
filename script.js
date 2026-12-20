@@ -1,4 +1,19 @@
 // ==========================================
+// 0. 屏幕方向与全屏控制
+// ==========================================
+document.addEventListener('click', () => {
+    // 尝试锁定横屏 (主要针对移动端)
+    if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(err => console.log('屏幕方向锁定失败:', err));
+    }
+    
+    // 尝试全屏 (主要针对PC端，因为移动端全屏通常需要特定手势)
+    if (!document.fullscreenElement && window.innerWidth > 800) {
+        document.documentElement.requestFullscreen().catch(err => console.log('全屏请求失败:', err));
+    }
+});
+
+// ==========================================
 // 1. 系统核心逻辑 (开机与窗口管理)
 // ==========================================
 window.onload = () => {
@@ -52,6 +67,7 @@ function initSnake() {
     let box = 20, snake = [{x: 10*box, y: 10*box}], food = {x: 15*box, y: 15*box}, dx = 0, dy = 0, score = 0, gameLoop;
 
     document.addEventListener('keydown', e => {
+        if(document.getElementById('snake-game').classList.contains('hidden')) return;
         if(e.key === 'ArrowLeft' && dx == 0) { dx = -box; dy = 0; }
         else if(e.key === 'ArrowUp' && dy == 0) { dy = -box; dx = 0; }
         else if(e.key === 'ArrowRight' && dx == 0) { dx = box; dy = 0; }
@@ -156,73 +172,5 @@ function init2048() {
     function moveRight() {
         let changed = false;
         for(let r=0; r<4; r++) {
-            let row = board[r].reverse();
-            let newRow = slide(row).reverse();
-            if(newRow.join(',') !== board[r].join(',')) changed = true;
-            board[r] = newRow;
-        }
-        if(changed) addRandomTile();
-    }
+            let row = board
 
-    function moveUp() {
-        let changed = false;
-        for(let c=0; c<4; c++) {
-            let col = [board[0][c], board[1][c], board[2][c], board[3][c]];
-            let newCol = slide(col);
-            if(newCol.join(',') !== col.join(',')) changed = true;
-            for(let r=0; r<4; r++) board[r][c] = newCol[r];
-        }
-        if(changed) addRandomTile();
-    }
-
-    function moveDown() {
-        let changed = false;
-        for(let c=0; c<4; c++) {
-            let col = [board[3][c], board[2][c], board[1][c], board[0][c]];
-            let newCol = slide(col).reverse();
-            if(newCol.join(',') !== [board[0][c], board[1][c], board[2][c], board[3][c]].join(',')) changed = true;
-            for(let r=0; r<4; r++) board[r][c] = newCol[r];
-        }
-        if(changed) addRandomTile();
-    }
-
-    document.addEventListener('keydown', e => {
-        if(document.getElementById('game-2048').classList.contains('hidden')) return;
-        if(e.key === 'ArrowLeft') moveLeft();
-        else if(e.key === 'ArrowRight') moveRight();
-        else if(e.key === 'ArrowUp') moveUp();
-        else if(e.key === 'ArrowDown') moveDown();
-    });
-
-    addRandomTile(); addRandomTile();
-}
-
-// ==========================================
-// 4. 游戏三：打砖块 (Breakout)
-// ==========================================
-function initBreakout() {
-    const canvas = document.getElementById('breakoutCanvas');
-    const ctx = canvas.getContext('2d');
-    const scoreEl = document.getElementById('breakout-score');
-
-    let ball = {x: canvas.width/2, y: canvas.height-30, dx: 2, dy: -2, radius: 8};
-    let paddle = {width: 80, height: 10, x: canvas.width/2 - 40};
-    let bricks = [];
-    let score = 0;
-
-    // 生成砖块
-    for(let c=0; c<5; c++) {
-        bricks[c] = [];
-        for(let r=0; r<8; r++) {
-            bricks[c][r] = {x: 0, y: 0, status: 1};
-        }
-    }
-
-    document.addEventListener('mousemove', e => {
-        if(document.getElementById('breakout-game').classList.contains('hidden')) return;
-        let rect = canvas.getBoundingClientRect();
-        paddle.x = e.clientX - rect
-
----
-主回答的JS代码结尾被截断，需要我帮你把剩余的完整代码补充出来，或者提供可以直接运行的完整文件吗？
-[[inline_action_reply_1]]
