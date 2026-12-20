@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAOTHYAOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. 开机动画模块 -->
+    <div id="boot-screen">
+        <div class="boot-logo">CAOTHYAOS</div>
+        <div class="boot-loader">
+            <div class="boot-progress" id="boot-progress"></div>
+        </div>
+        <div class="boot-status" id="boot-status">正在加载进系统...</div>
+    </div>
+
+    <!-- 2. 桌面系统模块 -->
+    <div id="desktop" class="hidden">
+        <!-- 顶部任务栏 -->
+        <div class="taskbar">
+            <div class="taskbar-left">
+                <span class="start-btn">⊞ 开始</span>
+            </div>
+            <div class="taskbar-right">
+                <span id="clock">00:00</span>
+            </div>
+        </div>
+
+        <!-- 桌面图标区 -->
+        <div class="desktop-icons">
+            <div class="icon" onclick="openApp('snake-game')">
+                <div class="icon-img">🐍</div>
+                <div class="icon-text">贪吃蛇</div>
+            </div>
+            <div class="icon" onclick="openApp('game-2048')">
+                <div class="icon-img">🔢</div>
+                <div class="icon-text">2048</div>
+            </div>
+            <div class="icon" onclick="openApp('breakout-game')">
+                <div class="icon-img">🧱</div>
+                <div class="icon-text">打砖块</div>
+            </div>
+        </div>
+
+        <!-- 3. 游戏窗口容器 -->
+        <!-- 贪吃蛇窗口 -->
+        <div id="snake-game" class="window hidden">
+            <div class="window-header">
+                <span>🐍 贪吃蛇</span>
+                <span class="close-btn" onclick="closeApp('snake-game')">✕</span>
+            </div>
+            <div class="window-body">
+                <canvas id="snakeCanvas" width="400" height="400"></canvas>
+                <div class="game-controls">得分: <span id="snake-score">0</span> | 按方向键控制</div>
+            </div>
+        </div>
+
+        <!-- 2048窗口 -->
+        <div id="game-2048" class="window hidden">
+            <div class="window-header">
+                <span>🔢 2048</span>
+                <span class="close-btn" onclick="closeApp('game-2048')">✕</span>
+            </div>
+            <div class="window-body">
+                <div id="grid-2048">
+                    <!-- 格子由 JS 生成 -->
+                </div>
+                <div class="game-controls">得分: <span id="score-2048">0</span> | 按方向键移动</div>
+            </div>
+        </div>
+
+        <!-- 打砖块窗口 -->
+        <div id="breakout-game" class="window hidden">
+            <div class="window-header">
+                <span>🧱 打砖块</span>
+                <span class="close-btn" onclick="closeApp('breakout-game')">✕</span>
+            </div>
+            <div class="window-body">
+                <canvas id="breakoutCanvas" width="400" height="400"></canvas>
+                <div class="game-controls">得分: <span id="breakout-score">0</span> | 鼠标左右移动挡板</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
